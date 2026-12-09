@@ -1,0 +1,67 @@
+import cors from "cors";
+import express, { type NextFunction, type Request, type Response } from "express";
+import helmet from "helmet";
+import type { HealthResponse } from "@boit/shared";
+import type { Db } from "./db/index.js";
+
+export interface AppDeps {
+  db: Db;
+  webOrigin: string;
+  bodyLimitBytes: number;
+}
+
+/** Uniform error body: never includes stack traces. */
+export class HttpError extends Error {
+  constructor(
+    public readonly status: number,
+    public readonly code: string,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+export function createApp(deps: AppDeps): express.Express {
+  const app = express();
+
+  app.disable("x-powered-by");
+  app.use(helmet());
+  app.use(cors({ origin: deps.webOrigin, methods: ["GET", "POST"] }));
+  app.use(express.json({ limit: deps.bodyLimitBytes }));
+
+  app.get("/api/health", (_req, res) => {
+    let dbStatus: HealthResponse["db"] = "ok";
+    try {
+      deps.db.prepare("SELECT 1").get();
+    } catch {
+      dbStatus = "error";
+    }
+    const body: HealthResponse = { status: "ok", db: dbStatus };
+    res.json(body);
+  });
+
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: { code: "NOT_FOUND", message: "Route not found." } });
+  });
+
+  // Central error handler. Must keep the 4-arg signature for Express to treat it as one.
+  app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    if (err instanceof HttpError) {
+      res.status(err.status).json({ error: { code: err.code, message: err.message } });
+      return;
+    }
+    const type = (err as { type?: string } | null)?.type;
+    if (type === "entity.too.large") {
+      res.status(413).json({ error: { code: "PAYLOAD_TOO_LARGE", message: "Request body is too large." } });
+      return;
+    }
+    if (type === "entity.parse.failed") {
+      res.status(400).json({ error: { code: "BAD_JSON", message: "Request body is not valid JSON." } });
+      return;
+    }
+    console.error("Unhandled error:", err);
+    res.status(500).json({ error: { code: "INTERNAL", message: "Something went wrong. Please try again." } });
+  });
+
+  return app;
+}
