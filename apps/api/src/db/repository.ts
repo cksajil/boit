@@ -80,3 +80,7 @@ export function listFindings(db: Db, analysisId: string): { kind: string; payloa
     .prepare("SELECT kind, payload_json FROM findings WHERE analysis_id = ? ORDER BY id")
     .all(analysisId) as { kind: string; payload_json: string }[];
 }
+
+export function setDocumentStatus(db: Db, id: string, status: DocumentStatus): void {
+  db.prepare("UPDATE documents SET status = ? WHERE id = ?").run(status, id);
+}

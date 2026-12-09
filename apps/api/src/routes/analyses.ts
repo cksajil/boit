@@ -4,6 +4,8 @@ import { HttpError } from "../errors.js";
 import type { Config } from "../config.js";
 import type { Db } from "../db/index.js";
 import { createAnalysis, getAnalysis } from "../db/repository.js";
+import type { LlmProvider } from "../llm/index.js";
+import { runAnalysis } from "../pipeline/analyse.js";
 import { ingestFiles } from "../pipeline/ingest.js";
 import { buildAnalysisResponse } from "../services/analyses.js";
 
@@ -25,7 +27,8 @@ export function parseInstruction(raw: unknown): string {
   return instruction;
 }
 
-export function createAnalysesRouter(db: Db, config: Config): Router {
+export function createAnalysesRouter(deps: { db: Db; config: Config; provider: LlmProvider }): Router {
+  const { db, config, provider } = deps;
   const router = Router();
 
   const upload = multer({
@@ -80,7 +83,8 @@ export function createAnalysesRouter(db: Db, config: Config): Router {
       chunkOverlapChars: config.chunkOverlapChars,
     });
 
-    res.status(201).json({ analysisId, documents });
+    await runAnalysis(db, provider, analysisId, instruction);
+    res.status(201).json(buildAnalysisResponse(db, analysisId));
   });
 
   // GET /api/analyses/:id

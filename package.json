@@ -21,6 +21,7 @@
     ]
   },
   "devDependencies": {
+    "pdfkit": "^0.15.0",
     "typescript": "^5.6.3"
   }
 }

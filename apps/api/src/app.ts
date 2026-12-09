@@ -6,13 +6,15 @@ import type { Config } from "./config.js";
 import { HttpError } from "./errors.js";
 import type { Db } from "./db/index.js";
 import { createAnalysesRouter } from "./routes/analyses.js";
+import type { LlmProvider } from "./llm/index.js";
 
 export interface AppDeps {
   db: Db;
   config: Config;
+  provider: LlmProvider;
 }
 
-export function createApp({ db, config }: AppDeps): express.Express {
+export function createApp({ db, config, provider }: AppDeps): express.Express {
   const app = express();
 
   app.disable("x-powered-by");
@@ -42,7 +44,7 @@ export function createApp({ db, config }: AppDeps): express.Express {
     res.json(body);
   });
 
-  app.use("/api/analyses", createAnalysesRouter(db, config));
+  app.use("/api/analyses", createAnalysesRouter({ db, config, provider }));
 
   app.use("/api", (_req, res) => {
     res.status(404).json({ error: { code: "NOT_FOUND", message: "Route not found." } });

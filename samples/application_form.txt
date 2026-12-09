@@ -1,0 +1,8 @@
+LOAN APPLICATION FORM (SYNTHETIC SAMPLE DATA)
+
+Applicant name: Anita R. Menon
+Registered address: 14 Lake View Layout, Koramangala, Bengaluru 560034
+Trade licence number: KA-TL-2024-0457812
+Declared annual revenue: ₹48,00,000
+Loan amount requested: ₹12,00,000
+Business type: Home bakery (sole proprietor)
