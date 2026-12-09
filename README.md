@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/60c27e35-95f4-4907-bb13-e5e0d12cf4d1
-
 # Multi-Document Intelligence Workbench
 
 Upload several documents, give an analysis instruction, and get structured findings. Every finding points back to the document, page and quote it came from. Results can be copied as Markdown or JSON.
@@ -10,7 +6,10 @@ Example instruction: *"Identify inconsistencies between the application form and
 
 ## Demo
 
-[▶ Watch the demo (MP4, about 72 s, narrated)](demo/boit-demo.mp4). It uploads the synthetic samples, runs the analysis and walks through each tab.
+▶ Watch the demo (MP4, about 72 s, narrated).
+https://github.com/user-attachments/assets/60c27e35-95f4-4907-bb13-e5e0d12cf4d1
+
+It uploads the synthetic samples, runs the analysis and walks through each tab.
 
 ## Build progress
 
