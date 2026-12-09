@@ -40,11 +40,14 @@ const minutesSince = (d) => Math.round((d.getTime() - start.getTime()) / 60000);
 const timeline = [
   "```mermaid",
   "timeline",
-  "    title Build timeline (commits on main, local time)",
+  "    title Build timeline on main - local time",
   ...commits.map((c) => {
     const phase = PHASES.find((p) => p.match.test(c.subject));
-    const label = phase ? `${phase.id}: ${phase.name}` : c.subject;
-    return `    ${hhmm(c.when)} : ${label}`;
+    // Mermaid timeline events cannot contain : ( ) or # - keep labels plain text.
+    const clean = (t) => t.replace(/[:()#;]/g, " ").replace(/\s+/g, " ").trim();
+    const label = phase ? `${phase.id} - ${phase.name}` : clean(c.subject);
+    // Mermaid timeline periods cannot contain colons, so use 12.27 rather than 12:27.
+    return `    ${hhmm(c.when).replace(":", ".")} : ${clean(label)}`;
   }),
   "```",
 ].join("\n");

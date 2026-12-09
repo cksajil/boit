@@ -16,19 +16,20 @@ Example instruction: *"Identify inconsistencies between the application form and
 
 ```mermaid
 timeline
-    title Build timeline (commits on main, local time)
-    12:27 : Initial commit
-    12:32 : P1: Scaffold workspace, shared schemas, DB
-    12:35 : P2: Upload API, validation, extractors, chunking
-    12:39 : P3: Two-stage analysis, mock + real providers
-    12:41 : P4: React UI with provenance and copy
-    12:43 : P5: Tests, samples, README
-    12:57 : Demo: Narrated demo video (extra)
+    title Build timeline on main - local time
+    12.27 : Initial commit
+    12.32 : P1 - Scaffold workspace, shared schemas, DB
+    12.35 : P2 - Upload API, validation, extractors, chunking
+    12.39 : P3 - Two-stage analysis, mock + real providers
+    12.41 : P4 - React UI with provenance and copy
+    12.43 : P5 - Tests, samples, README
+    12.57 : Demo - Narrated demo video extra
+    13.01 : docs demo video, build timeline and phase progress generated from git
 ```
 
 ### Phase progress (monitored session)
 
-Session start is taken as the `Initial commit` at 12:27. The brief allotted 60 minutes in total. Planned minutes come from the brief. Elapsed minutes are measured from the session start to each phase's commit. Last commit: `3399c89` at 12:57.
+Session start is taken as the `Initial commit` at 12:27. The brief allotted 60 minutes in total. Planned minutes come from the brief. Elapsed minutes are measured from the session start to each phase's commit. Last commit: `b7e58a1` at 13:01.
 
 | Phase | Scope | Planned (min) | Commit | Elapsed (min) | Took (min) |
 | --- | --- | --- | --- | --- | --- |
