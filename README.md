@@ -4,6 +4,47 @@ Upload several documents, give an analysis instruction, and get structured findi
 
 Example instruction: *"Identify inconsistencies between the application form and supporting documents."*
 
+## Demo
+
+[▶ Watch the demo (MP4, about 72 s, narrated)](demo/boit-demo.mp4). It uploads the synthetic samples, runs the analysis and walks through each tab.
+
+## Build progress
+
+<!-- progress:start -->
+
+### Build timeline
+
+```mermaid
+timeline
+    title Build timeline (commits on main, local time)
+    12:27 : Initial commit
+    12:32 : P1: Scaffold workspace, shared schemas, DB
+    12:35 : P2: Upload API, validation, extractors, chunking
+    12:39 : P3: Two-stage analysis, mock + real providers
+    12:41 : P4: React UI with provenance and copy
+    12:43 : P5: Tests, samples, README
+    12:57 : Demo: Narrated demo video (extra)
+```
+
+### Phase progress (monitored session)
+
+Session start is taken as the `Initial commit` at 12:27. The brief allotted 60 minutes in total. Planned minutes come from the brief. Elapsed minutes are measured from the session start to each phase's commit. Last commit: `3399c89` at 12:57.
+
+| Phase | Scope | Planned (min) | Commit | Elapsed (min) | Took (min) |
+| --- | --- | --- | --- | --- | --- |
+| P1 | Scaffold workspace, shared schemas, DB | 10 | f3cf58d 12:32 | 6 | 6 |
+| P2 | Upload API, validation, extractors, chunking | 15 | 0db7786 12:35 | 8 | 2 |
+| P3 | Two-stage analysis, mock + real providers | 15 | afed23b 12:39 | 12 | 4 |
+| P4 | React UI with provenance and copy | 12 | 74a6322 12:41 | 15 | 3 |
+| P5 | Tests, samples, README | 8 | ded5263 12:43 | 17 | 2 |
+| Demo | Narrated demo video (extra) | — | 3399c89 12:57 | 30 | 13 |
+
+Planned total for P1–P5: 60 min.
+
+Regenerate with `pnpm timeline` after each commit.
+
+<!-- progress:end -->
+
 ## Setup
 
 Requirements: Node 20+ and pnpm 9 (`corepack enable` or `npm i -g pnpm@9`).
@@ -23,6 +64,7 @@ Other root scripts:
 | `pnpm test` | Vitest suites in `apps/api` (pipeline + API) |
 | `pnpm typecheck` | Strict TypeScript check across all packages |
 | `pnpm lint` | Currently an alias of `typecheck` (no ESLint config yet) |
+| `pnpm timeline` | Regenerates the build timeline and phase table from git history (in the README) |
 
 Regenerate the synthetic sample documents with `node scripts/generate-samples.mjs`.
 

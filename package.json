@@ -12,7 +12,8 @@
     "build": "pnpm --filter @boit/shared build && pnpm -r --filter !@boit/shared build",
     "test": "pnpm -r test",
     "typecheck": "pnpm --filter @boit/shared build && pnpm -r --filter !@boit/shared typecheck",
-    "lint": "pnpm typecheck"
+    "lint": "pnpm typecheck",
+    "timeline": "node scripts/timeline.mjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
