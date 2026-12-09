@@ -14,6 +14,7 @@ export const pdfExtractor: Extractor = {
         isEvalSupported: false,
         disableFontFace: true,
         useSystemFonts: false,
+        verbosity: pdfjs.VerbosityLevel.ERRORS,
       }).promise;
 
       for (let pageNo = 1; pageNo <= doc.numPages; pageNo++) {
