@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/60c27e35-95f4-4907-bb13-e5e0d12cf4d1
+
 # Multi-Document Intelligence Workbench
 
 Upload several documents, give an analysis instruction, and get structured findings. Every finding points back to the document, page and quote it came from. Results can be copied as Markdown or JSON.
