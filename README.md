@@ -10,6 +10,8 @@ Example instruction: *"Identify inconsistencies between the application form and
 
 ## Build progress
 
+How the app was built, the prompts used and what was verified: [docs/SESSION_LOG.md](docs/SESSION_LOG.md).
+
 <!-- progress:start -->
 
 ### Build timeline
