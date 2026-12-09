@@ -7,6 +7,7 @@ Example instruction: *"Identify inconsistencies between the application form and
 ## Demo
 
 ▶ Watch the demo (MP4, about 72 s, narrated).
+
 https://github.com/user-attachments/assets/60c27e35-95f4-4907-bb13-e5e0d12cf4d1
 
 It uploads the synthetic samples, runs the analysis and walks through each tab.
